@@ -1,4 +1,4 @@
-const CACHE = "party-game-tools-v1";
+const CACHE = "party-game-tools-v2";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", (event) => {
@@ -17,6 +17,7 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+  const isPage = event.request.mode === "navigate" || new URL(event.request.url).pathname.endsWith("/index.html");
   event.respondWith(
     caches.match(event.request).then((cached) => {
       const network = fetch(event.request)
@@ -28,7 +29,7 @@ self.addEventListener("fetch", (event) => {
           return response;
         })
         .catch(() => cached);
-      return cached || network;
+      return isPage ? network : (cached || network);
     })
   );
 });

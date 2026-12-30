@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#15122b">
+<meta name="theme-color" content="#ffd60a">
 <title>أدوات جلسة الألعاب</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -57,24 +57,327 @@ canvas{max-width:100%}.wheel-wrap,.arrow-wrap{text-align:center}.wheel-wrap canv
 .arrow-disc{width:min(82vw,380px);aspect-ratio:1;margin:18px auto;border-radius:50%;background:conic-gradient(#ef476f,#ffb703,#06d6a0,#118ab2,#7b2cbf,#ef476f);display:grid;place-items:center;position:relative}.arrow-disc:before{content:"";position:absolute;inset:34%;background:#1c1740;border-radius:50%}.arrow{font-size:150px;z-index:1;transition:transform 3.2s cubic-bezier(.12,.8,.08,1);text-shadow:0 8px 25px #000}
 footer{text-align:center;color:var(--muted);padding:28px 10px 0}
 @media(max-width:560px){.grid{grid-template-columns:repeat(2,1fr)}.tool-card{min-height:126px;padding:15px 12px}.tool-card strong{font-size:16px}.panel{padding:16px 13px}.buzzer{min-height:150px}header{align-items:flex-start}.logo{width:50px;height:50px}}
+/* ===== Pop Art + soft Neo-Brutalism redesign ===== */
+:root{--ink:#141414;--cream:#fff6df;--paper:#fffdf4;--yellow:#ffd60a;--pink:#ff5d8f;--cyan:#35c4e8;--lime:#9be15d;--violet:#9b7bff;--orange:#ff9f1c;--text:#141414;--muted:#4c4637;--accent:#ffd60a;--accent2:#35c4e8;--danger:#ff5d8f;--blue:#35c4e8;--radius:20px;--shadow:6px 6px 0 var(--ink)}
+body{background-color:var(--cream);background-image:radial-gradient(#14141422 1.6px,transparent 1.7px),radial-gradient(#ff5d8f33 1.6px,transparent 1.7px);background-size:26px 26px,26px 26px;background-position:0 0,13px 13px;color:var(--ink);font-weight:600}
+.wrap{width:min(1160px,100%)}
+header{background:var(--paper);border:3px solid var(--ink);border-radius:24px;box-shadow:var(--shadow);padding:14px 16px;margin-bottom:16px}
+.logo{background:var(--yellow);border:3px solid var(--ink);border-radius:18px;box-shadow:4px 4px 0 var(--ink);transform:rotate(-4deg)}
+h1{font-weight:1000;letter-spacing:-.02em}.sub{color:var(--muted);font-weight:750}
+.iconbtn{background:var(--cyan);color:var(--ink);border:3px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);font-weight:900}
+.iconbtn:active,.btn:active,.preset:active,.tool-card:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.hero{position:relative;overflow:hidden;background:var(--yellow);color:var(--ink);border:3px solid var(--ink);border-radius:28px;box-shadow:8px 8px 0 var(--ink)}
+.hero:after{content:"POP!";position:absolute;inset-inline-end:18px;top:14px;background:var(--pink);color:#fff;border:3px solid var(--ink);border-radius:999px;padding:5px 14px;font-weight:1000;transform:rotate(7deg);box-shadow:4px 4px 0 var(--ink)}
+.hero h2{font-weight:1000}.hero p{max-width:78%}
+.mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--paper);border:3px solid var(--ink);border-radius:999px;box-shadow:var(--shadow);padding:6px;margin:0 0 18px;position:sticky;top:10px;z-index:30}
+.mode-switch button{border-radius:999px;padding:15px 10px;background:transparent;color:var(--ink);font-weight:1000;font-size:clamp(16px,3.6vw,21px);border:3px solid transparent}
+.mode-switch button.on{background:var(--pink);color:#fff;border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.mode-switch button#modeSingle.on{background:var(--cyan);color:var(--ink)}
+body.rooms-mode #home,body.rooms-mode .panel{display:none!important}
+#roomsHome{display:none}body.rooms-mode #roomsHome{display:block;animation:pop .22s ease}
+input,textarea,select{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:15px;font-weight:700;box-shadow:3px 3px 0 #14141433}
+input:focus,textarea:focus,select:focus{border-color:var(--ink);outline:3px solid var(--cyan);outline-offset:1px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:4px solid var(--violet);outline-offset:2px}
+.btn{background:var(--yellow);color:var(--ink);border:3px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);font-weight:1000}
+.btn.secondary{background:#fff;color:var(--ink)}.btn.green{background:var(--lime);color:var(--ink)}.btn.red{background:var(--pink);color:#fff}.btn.blue{background:var(--cyan);color:var(--ink)}
+.btn:disabled{opacity:.45;box-shadow:none}
+.preset{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);font-weight:950}
+.section-title h2{background:var(--paper);border:3px solid var(--ink);border-radius:999px;padding:5px 16px;box-shadow:4px 4px 0 var(--ink);transform:rotate(-1deg)}
+.tool-card{background:var(--yellow);color:var(--ink);border:3px solid var(--ink);border-radius:22px;box-shadow:5px 5px 0 var(--ink);font-weight:750}
+.tool-card span{color:#3d382b;font-weight:700}
+.grid>div:nth-child(5n+2) .tool-card{background:var(--pink);color:#fff}.grid>div:nth-child(5n+2) .tool-card span{color:#fff}
+.grid>div:nth-child(5n+3) .tool-card{background:var(--cyan)}.grid>div:nth-child(5n+4) .tool-card{background:var(--lime)}.grid>div:nth-child(5n) .tool-card{background:var(--violet);color:#fff}.grid>div:nth-child(5n) .tool-card span{color:#fff}
+.grid>div:nth-child(odd) .tool-card{transform:rotate(-.6deg)}.grid>div:nth-child(even) .tool-card{transform:rotate(.6deg)}
+.tool-card .emoji{filter:drop-shadow(2px 2px 0 #14141455)}
+.fav{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:12px;box-shadow:3px 3px 0 var(--ink);z-index:2}.fav.on{color:#e07b00;background:var(--yellow)}
+.panel{background:var(--paper);border:3px solid var(--ink);border-radius:28px;box-shadow:8px 8px 0 var(--ink);color:var(--ink)}
+.panel-head h2{background:var(--yellow);border:3px solid var(--ink);border-radius:18px;padding:7px 16px;box-shadow:4px 4px 0 var(--ink);transform:rotate(-1deg)}
+.back{background:var(--pink);color:#fff;border:3px solid var(--ink);border-radius:15px;box-shadow:4px 4px 0 var(--ink);font-weight:1000}
+.muted{color:var(--muted)}.big-display{text-shadow:4px 4px 0 #ffd60a}
+.progress,.meter{background:#fff;border:3px solid var(--ink);height:22px}.progress>i{background:repeating-linear-gradient(45deg,var(--pink) 0 14px,var(--yellow) 14px 28px)}.meter>i{background:repeating-linear-gradient(45deg,var(--lime) 0 14px,var(--cyan) 14px 28px)}
+.buzzer{border:4px solid var(--ink);box-shadow:7px 7px 0 var(--ink),inset 0 -12px 0 #0003;color:#fff;text-shadow:2px 2px 0 #14141488}
+.buzzer.winner{outline:5px solid var(--ink);box-shadow:0 0 0 6px var(--yellow),8px 8px 0 var(--ink)}
+.sound{background:var(--cyan);color:var(--ink);border:3px solid var(--ink);border-radius:22px;box-shadow:5px 5px 0 var(--ink)}
+.sound-grid .sound:nth-child(4n+2),.choice-grid .sound:nth-child(4n+2){background:var(--pink);color:#fff}
+.sound-grid .sound:nth-child(4n+3),.choice-grid .sound:nth-child(4n+3){background:var(--lime)}
+.sound-grid .sound:nth-child(4n),.choice-grid .sound:nth-child(4n){background:var(--violet);color:#fff}
+.mini{background:#fff;border:3px solid var(--ink);border-radius:20px;box-shadow:5px 5px 0 var(--ink);color:var(--ink)}
+.cards .mini:nth-child(4n+2){background:#ffe3ee}.cards .mini:nth-child(4n+3){background:#dff6fd}.cards .mini:nth-child(4n){background:#eef8dd}
+#chessA,#chessB{color:var(--ink)!important}
+.leader{outline:5px solid var(--yellow);box-shadow:5px 5px 0 var(--ink)}
+.chip{background:var(--yellow);color:var(--ink);border:2px solid var(--ink);font-weight:900}
+#fingerArea{background:radial-gradient(circle,#fff 0,#ffe9a8 55%,#ffd60a);border:4px dashed var(--ink);color:var(--ink)}
+.finger{border-color:var(--ink)}
+#board{border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
+.calc button{background:#fff;color:var(--ink);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}.calc .eq{background:var(--lime);color:var(--ink)}
+.signal{border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink);background:#35c759}.signal.red{background:#ff3b57}
+.switch{background:#fff;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}.switch input{accent-color:var(--pink)}
+.coin{border-color:var(--ink);box-shadow:7px 7px 0 var(--ink)}
+.arrow-disc{border:4px solid var(--ink);box-shadow:7px 7px 0 var(--ink)}.arrow-disc:before{background:var(--paper);border:3px solid var(--ink)}.arrow{text-shadow:3px 3px 0 var(--ink)}
+.hg.top,.hg.bottom{background:#fff;border:3px solid var(--ink)}
+footer{color:var(--muted);font-weight:800}
+/* Rooms */
+.room-hero{background:var(--pink);color:#fff;border:3px solid var(--ink);border-radius:28px;box-shadow:8px 8px 0 var(--ink);padding:22px;margin-bottom:16px;position:relative;overflow:hidden}
+.room-hero h2{margin:0 0 6px;font-size:clamp(24px,5vw,38px);font-weight:1000}.room-hero p{margin:0;font-weight:800}
+.room-card{background:var(--paper);border:3px solid var(--ink);border-radius:24px;box-shadow:6px 6px 0 var(--ink);padding:18px;margin-bottom:16px}
+.room-card h3{margin:0 0 12px;font-size:21px;font-weight:1000}
+.room-code{font-size:clamp(52px,14vw,96px);font-weight:1000;letter-spacing:.14em;text-align:center;direction:ltr;background:var(--yellow);border:4px solid var(--ink);border-radius:24px;box-shadow:6px 6px 0 var(--ink);padding:10px 6px;margin:10px 0;transform:rotate(-1deg)}
+.player-list{display:grid;gap:10px}
+.player-row{display:flex;align-items:center;gap:10px;background:#fff;border:3px solid var(--ink);border-radius:17px;box-shadow:4px 4px 0 var(--ink);padding:10px 12px;font-weight:900}
+.dot{width:22px;height:22px;border-radius:50%;border:3px solid var(--ink);flex:0 0 auto}
+.online-dot{width:13px;height:13px;border-radius:50%;background:#bbb;border:2px solid var(--ink);flex:0 0 auto}.online-dot.on{background:#35c759}
+.badge{display:inline-block;background:var(--cyan);border:2px solid var(--ink);border-radius:999px;padding:2px 11px;font-size:13px;font-weight:1000;box-shadow:2px 2px 0 var(--ink)}
+.badge.pink{background:var(--pink);color:#fff}.badge.lime{background:var(--lime)}.badge.yellow{background:var(--yellow)}
+.first-buzz{text-align:center;background:var(--lime);border:4px solid var(--ink);border-radius:26px;box-shadow:7px 7px 0 var(--ink);padding:20px;margin:14px 0}
+.first-buzz .who{font-size:clamp(38px,10vw,72px);font-weight:1000;line-height:1.15}
+.press-order{display:grid;gap:9px;margin-top:12px}
+.press-row{display:flex;gap:10px;align-items:center;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:10px 13px;font-weight:950;box-shadow:3px 3px 0 var(--ink)}
+.press-row.first{background:var(--yellow)}
+.player-buzzer{display:block;width:min(82vw,420px);aspect-ratio:1;margin:20px auto;border-radius:50%;border:6px solid var(--ink);background:var(--pink);color:#fff;font-size:clamp(34px,9vw,54px);font-weight:1000;box-shadow:10px 10px 0 var(--ink),inset 0 -18px 0 #0003;text-shadow:2px 2px 0 #14141477;padding:24px}
+.player-buzzer:disabled{background:#cfc9b8;color:#5b5545;text-shadow:none;box-shadow:5px 5px 0 var(--ink)}
+.player-buzzer.open{animation:buzzPulse .7s infinite alternate;background:#ff3b57}
+@keyframes buzzPulse{to{transform:scale(1.045)}}
+.room-tabs{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
+.room-tabs button{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:11px 17px;font-weight:1000;box-shadow:3px 3px 0 var(--ink)}
+.room-tabs button.on{background:var(--yellow)}
+.room-tool{display:none}.room-tool.active{display:block}
+.vote-option{display:block;width:100%;text-align:right;margin:9px 0;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:17px;box-shadow:4px 4px 0 var(--ink);padding:15px;font-weight:1000;font-size:18px}
+.vote-option.mine{background:var(--lime)}
+.result-bar{height:20px;background:#fff;border:3px solid var(--ink);border-radius:999px;overflow:hidden;margin:5px 0 12px}
+.result-bar>i{display:block;height:100%;background:repeating-linear-gradient(45deg,var(--cyan) 0 13px,var(--yellow) 13px 26px)}
+.secret-box{text-align:center;background:var(--violet);color:#fff;border:4px solid var(--ink);border-radius:26px;box-shadow:7px 7px 0 var(--ink);padding:26px 16px;font-size:clamp(26px,7vw,44px);font-weight:1000;user-select:none;-webkit-user-select:none;touch-action:none}
+.rps-room-btn{min-height:128px}
+.toast{position:fixed;inset-inline:14px;bottom:16px;z-index:80;background:var(--ink);color:#fff;border:3px solid #fff;border-radius:18px;box-shadow:6px 6px 0 #14141466;padding:15px 18px;font-weight:950;text-align:center;opacity:0;pointer-events:none;transform:translateY(16px);transition:.22s}
+.toast.show{opacity:1;transform:none}
+.conn-status{display:inline-flex;align-items:center;gap:8px;font-weight:950}
+@media(max-width:560px){.hero p{max-width:100%}.hero:after{display:none}.mode-switch{top:6px}.room-card{padding:15px 12px}.player-buzzer{box-shadow:7px 7px 0 var(--ink),inset 0 -14px 0 #0003}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}.player-buzzer.open{animation:none}.tool-card,.logo,.section-title h2,.room-code{transform:none}}
 </style>
 </head>
 <body>
 <div class="flash" id="flash"></div>
 <div class="wrap">
 <header>
-  <div class="brand"><div class="logo">🎲</div><div><h1>أدوات جلسة الألعاب</h1><div class="sub">جرس، مؤقتات، نقاط وعشوائيات — على جهاز واحد</div></div></div>
+  <div class="brand"><div class="logo">🎲</div><div><h1>أدوات جلسة الألعاب</h1><div class="sub">جرس، مؤقتات، نقاط وعشوائيات — جهاز واحد أو غرف جماعية</div></div></div>
   <div class="row"><button class="iconbtn" id="fullscreenBtn" title="ملء الشاشة">⛶</button><button class="iconbtn" data-open="settings" title="الإعدادات">⚙️</button></div>
 </header>
+<nav class="mode-switch" aria-label="طريقة اللعب"><button id="modeSingle" class="on">📱 جهاز واحد</button><button id="modeRooms">🎉 غرف جماعية</button></nav>
 
 <main id="home">
-  <section class="hero"><h2>كل أدوات الجلسة في مكان واحد</h2><p>بدون حسابات وبدون غرف. اختر الأداة وابدأ اللعب مباشرة.</p></section>
+  <section class="hero"><h2>كل أدوات الجلسة في مكان واحد</h2><p>بدون حسابات. العبوا على جهاز واحد، أو افتحوا غرفة وكل فريق من جواله.</p></section>
   <div class="toolbar"><input id="search" type="search" placeholder="ابحث عن أداة… مثال: نرد، جرس، نقاط"><button class="btn secondary" id="showAllBtn">عرض الكل</button></div>
   <div id="favSection"><div class="section-title"><h2>⭐ المفضلة</h2></div><div class="grid" id="favGrid"></div></div>
   <div id="recentSection"><div class="section-title"><h2>🕘 آخر الأدوات</h2></div><div class="grid" id="recentGrid"></div></div>
   <div class="section-title"><h2>🧰 كل الأدوات</h2><span class="muted" id="toolCount"></span></div>
   <div class="grid" id="toolGrid"></div>
 </main>
+
+<section id="roomsHome" aria-label="الغرف الجماعية">
+  <div class="room-hero">
+    <h2>🎉 غرف جماعية على جوالاتكم</h2>
+    <p>المقدم يفتح غرفة، وكل لاعب أو فريق يدخل بالرمز من جواله. الجرس والتصويت والإجابات والمؤقت والنقاط تتزامن مباشرة.</p>
+  </div>
+
+  <div id="roomLanding">
+    <div class="room-card hidden" id="roomResumeCard">
+      <h3>↩️ عندك جلسة محفوظة</h3>
+      <p id="roomResumeText" class="muted"></p>
+      <div class="row"><button class="btn green" id="roomResumeBtn">العودة إلى الغرفة</button><button class="btn secondary" id="roomForgetBtn">نسيان الجلسة</button></div>
+    </div>
+
+    <div class="cards">
+      <div class="mini">
+        <h3>🎤 أنا المقدم</h3>
+        <p class="muted">أنشئ غرفة واعرض رمزها للاعبين، وتابع من ضغط الجرس أولًا من جهازك.</p>
+        <label>اسم المقدم<input id="hostNameInput" class="grow" style="width:100%;margin-top:6px" maxlength="40" placeholder="مثال: مروان"></label>
+        <div class="row" style="margin-top:13px"><button class="btn green" id="createRoomBtn">إنشاء غرفة جديدة</button></div>
+      </div>
+      <div class="mini">
+        <h3>📱 أنا لاعب / فريق</h3>
+        <label>رمز الغرفة<input id="joinCodeInput" dir="ltr" style="width:100%;margin:6px 0 10px;text-transform:uppercase" maxlength="6" placeholder="ABC123" autocomplete="off"></label>
+        <label>اسم اللاعب أو الفريق<input id="joinNameInput" style="width:100%;margin:6px 0 10px" maxlength="40" placeholder="مثال: فريق الصقور"></label>
+        <div class="row">
+          <label class="grow">الفريق (اختياري)<input id="joinTeamInput" style="width:100%;margin-top:6px" maxlength="40" placeholder="مثال: الأزرق"></label>
+          <label>اللون
+            <select id="joinColorInput" style="margin-top:6px">
+              <option value="#ff5d8f">وردي</option><option value="#35c4e8">سماوي</option>
+              <option value="#9be15d">ليموني</option><option value="#ffd60a">أصفر</option>
+              <option value="#9b7bff">بنفسجي</option><option value="#ff9f1c">برتقالي</option>
+              <option value="#ff3b57">أحمر</option><option value="#35c759">أخضر</option>
+            </select>
+          </label>
+        </div>
+        <div class="row" style="margin-top:13px"><button class="btn" id="joinRoomBtn">دخول الغرفة</button></div>
+      </div>
+    </div>
+    <p class="status" id="roomLandingStatus"></p>
+  </div>
+
+  <div id="roomSession" class="hidden">
+    <div class="room-card">
+      <div class="row" style="justify-content:space-between">
+        <span class="badge pink" id="roomRoleBadge">مقدم</span>
+        <span class="conn-status"><span class="online-dot" id="roomConnDot"></span><span id="roomConnText">جارٍ الاتصال…</span></span>
+      </div>
+      <div class="room-code" id="roomCodeDisplay">------</div>
+      <label>رابط الدعوة
+        <div class="row" style="margin-top:6px">
+          <input id="roomInviteLink" class="grow" dir="ltr" readonly>
+          <button class="btn blue" id="copyInviteBtn">نسخ الرابط</button>
+        </div>
+      </label>
+      <div class="row" style="margin-top:13px">
+        <button class="btn secondary" id="leaveRoomBtn">مغادرة الغرفة</button>
+        <button class="btn red hidden" id="closeRoomBtn">إغلاق الغرفة للجميع</button>
+      </div>
+      <p class="status" id="roomStatus"></p>
+    </div>
+
+    <div class="room-card">
+      <h3>👥 اللاعبون والفرق <span class="badge yellow" id="roomPlayerCount">0</span></h3>
+      <div class="player-list" id="roomPlayerList"><p class="muted">بانتظار دخول اللاعبين… شارك رمز الغرفة أو رابط الدعوة.</p></div>
+    </div>
+
+    <nav class="room-tabs" id="roomTabs" aria-label="أدوات الغرفة">
+      <button data-room-tab="buzzer" class="on">🔔 الجرس</button>
+      <button data-room-tab="vote">🗳️ التصويت</button>
+      <button data-room-tab="answer">💬 الإجابات</button>
+      <button data-room-tab="timer">⏳ المؤقت</button>
+      <button data-room-tab="secret">🤫 الأسرار</button>
+      <button data-room-tab="rps">✊ حجر ورقة مقص</button>
+      <button data-room-tab="scores">🏆 النقاط</button>
+    </nav>
+
+    <!-- Buzzer -->
+    <div class="room-card room-tool active" id="roomTool-buzzer">
+      <h3>🔔 جرس الغرفة</h3>
+      <div class="host-only">
+        <div class="row">
+          <button class="btn green" id="hostBuzzOpen">فتح الجرس</button>
+          <button class="btn blue" id="hostBuzzReset">تصفير وإعادة فتح</button>
+          <button class="btn red" id="hostBuzzClose">إغلاق الجرس</button>
+        </div>
+        <div class="first-buzz" id="hostFirstBuzz"><div class="muted" style="font-weight:1000">أول من ضغط</div><div class="who">بانتظار الضغط…</div></div>
+        <h4>ترتيب الضغطات</h4>
+        <div class="press-order" id="hostPressOrder"><p class="muted">لا توجد ضغطات بعد.</p></div>
+      </div>
+      <div class="player-only center">
+        <p class="muted" id="playerBuzzHint">انتظر المقدم يفتح الجرس…</p>
+        <button class="player-buzzer" id="playerBuzzBtn" disabled>🔔<br>اضغط!</button>
+        <div class="medium-display" id="playerBuzzResult">الجرس مغلق</div>
+      </div>
+    </div>
+
+    <!-- Vote -->
+    <div class="room-card room-tool" id="roomTool-vote">
+      <h3>🗳️ تصويت مباشر</h3>
+      <div class="host-only">
+        <label>سؤال التصويت<input id="voteQuestionInput" style="width:100%;margin:6px 0 10px" maxlength="200" placeholder="مثال: أي فئة نلعب؟"></label>
+        <label>الخيارات، كل خيار في سطر<textarea id="voteOptionsInput">رياضة
+سينما
+جغرافيا
+علوم</textarea></label>
+        <div class="row" style="margin-top:11px">
+          <button class="btn" id="voteSetBtn">حفظ السؤال</button>
+          <button class="btn green" id="voteOpenBtn">فتح التصويت</button>
+          <button class="btn secondary" id="voteCloseBtn">إغلاق</button>
+          <button class="btn blue" id="voteRevealBtn">إظهار النتائج</button>
+          <button class="btn red" id="voteResetBtn">تصفير</button>
+        </div>
+      </div>
+      <div id="voteBody" style="margin-top:14px"><p class="muted">لا يوجد تصويت بعد.</p></div>
+    </div>
+
+    <!-- Answers -->
+    <div class="room-card room-tool" id="roomTool-answer">
+      <h3>💬 إجابات سريعة</h3>
+      <div class="host-only">
+        <label>السؤال أو المطلوب<input id="answerPromptInput" style="width:100%;margin:6px 0 10px" maxlength="200" placeholder="مثال: اكتب اسم عاصمة…"></label>
+        <div class="row">
+          <button class="btn" id="answerSetBtn">حفظ السؤال</button>
+          <button class="btn green" id="answerOpenBtn">فتح الإجابات</button>
+          <button class="btn secondary" id="answerCloseBtn">إغلاق</button>
+          <button class="btn blue" id="answerRevealBtn">إظهار للجميع</button>
+          <button class="btn red" id="answerResetBtn">تصفير</button>
+        </div>
+      </div>
+      <div id="answerBody" style="margin-top:14px"><p class="muted">لا يوجد سؤال بعد.</p></div>
+      <div class="player-only" style="margin-top:14px">
+        <label>إجابتك<textarea id="answerTextInput" maxlength="500" placeholder="اكتب إجابتك هنا…"></textarea></label>
+        <div class="row" style="margin-top:10px"><button class="btn green" id="answerSubmitBtn">إرسال الإجابة</button></div>
+      </div>
+    </div>
+
+    <!-- Timer -->
+    <div class="room-card room-tool" id="roomTool-timer">
+      <h3>⏳ مؤقت مشترك</h3>
+      <div class="big-display" id="roomTimerDisplay">01:00</div>
+      <p class="center muted" id="roomTimerStatus">المؤقت جاهز</p>
+      <div class="host-only row" style="justify-content:center">
+        <label>الثواني <input id="roomTimerSeconds" type="number" min="1" max="86400" value="60" style="width:110px"></label>
+        <button class="btn" id="timerSetBtn">تعيين</button>
+        <button class="btn green" id="timerStartBtn">ابدأ</button>
+        <button class="btn secondary" id="timerPauseBtn">إيقاف مؤقت</button>
+        <button class="btn red" id="timerResetBtn">تصفير</button>
+      </div>
+      <div class="host-only row" style="justify-content:center;margin-top:10px">
+        <button class="preset" data-room-timer="10">10 ثوانٍ</button>
+        <button class="preset" data-room-timer="30">30 ثانية</button>
+        <button class="preset" data-room-timer="60">دقيقة</button>
+        <button class="preset" data-room-timer="120">دقيقتان</button>
+        <button class="preset" data-room-timer="300">5 دقائق</button>
+      </div>
+    </div>
+
+    <!-- Secret -->
+    <div class="room-card room-tool" id="roomTool-secret">
+      <h3>🤫 توزيع الأسرار والأدوار</h3>
+      <div class="host-only">
+        <p class="muted">اكتب الكلمات أو الأدوار، وسيوزعها الخادم سرًا على اللاعبين الحاليين. كل لاعب يرى ما وصله فقط.</p>
+        <label>الكلمات أو الأدوار، كل واحد في سطر<textarea id="secretItemsInput">المافيا
+الطبيب
+المحقق
+مواطن
+مواطن
+مواطن</textarea></label>
+        <div class="row" style="margin-top:11px">
+          <button class="btn green" id="secretAssignBtn">توزيع الأسرار</button>
+          <button class="btn red" id="secretClearBtn">مسح الأسرار</button>
+        </div>
+        <p class="status" id="secretHostStatus"></p>
+      </div>
+      <div class="player-only">
+        <p class="center muted">اضغط مطولًا على البطاقة لرؤية سرّك، وارفع إصبعك لإخفائه.</p>
+        <div class="secret-box" id="secretBox" role="button" aria-label="بطاقة السر، اضغط مطولًا للإظهار">🤫<br>سرّك هنا</div>
+      </div>
+    </div>
+
+    <!-- RPS -->
+    <div class="room-card room-tool" id="roomTool-rps">
+      <h3>✊ حجر، ورقة، مقص</h3>
+      <div class="host-only row">
+        <button class="btn green" id="rpsOpenBtn">فتح الاختيار</button>
+        <button class="btn secondary" id="rpsCloseBtn">إغلاق</button>
+        <button class="btn blue" id="rpsRevealBtn">كشف الاختيارات</button>
+        <button class="btn red" id="rpsResetBtn">تصفير</button>
+      </div>
+      <div class="player-only choice-grid" style="margin-top:14px">
+        <button class="sound rps-room-btn" data-room-rps="rock"><b>✊</b>حجر</button>
+        <button class="sound rps-room-btn" data-room-rps="paper"><b>✋</b>ورقة</button>
+        <button class="sound rps-room-btn" data-room-rps="scissors"><b>✌️</b>مقص</button>
+      </div>
+      <div id="rpsBody" style="margin-top:14px"><p class="muted">بانتظار المقدم.</p></div>
+    </div>
+
+    <!-- Scores -->
+    <div class="room-card room-tool" id="roomTool-scores">
+      <h3>🏆 نقاط الغرفة</h3>
+      <div class="host-only row" style="margin-bottom:12px"><button class="btn red" id="roomScoreResetBtn">تصفير نقاط الجميع</button></div>
+      <div class="player-list" id="roomScoreList"><p class="muted">لا يوجد لاعبون بعد.</p></div>
+    </div>
+  </div>
+</section>
+
 
 <section class="panel" id="panel-buzzer"><div class="panel-head"><button class="back" data-home>‹ رجوع</button><h2>🔔 جرس الفرق</h2></div>
   <div class="row"><label>عدد الفرق <select id="buzzerCount"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label><button class="btn secondary" id="buzzerNamesBtn">تسمية الفرق</button><button class="btn green" id="buzzerReset">فتح الجرس من جديد</button></div>
@@ -233,13 +536,14 @@ footer{text-align:center;color:var(--muted);padding:28px 10px 0}
   <label class="switch"><span>💡 إبقاء الشاشة مضيئة أثناء اللعب</span><input type="checkbox" id="settingWake"></label>
   <div class="row"><button class="btn secondary" id="settingsFullscreen">ملء الشاشة</button><button class="btn red" id="clearSaved">مسح المفضلة والإعدادات المحفوظة</button></div>
   <hr style="border-color:#ffffff22;margin:24px 0">
-  <h3>خادم Cloudflare Worker الاختياري</h3>
-  <p class="muted">كل الأدوات تعمل بدون خادم. إذا نشرت الـWorker المرفق، الصق رابطه هنا لاختباره وعرض وقت الخادم.</p>
+  <h3>خادم Cloudflare للغرف الجماعية</h3>
+  <p class="muted">أدوات الجهاز الواحد تعمل بدون خادم. الغرف الجماعية تستخدم هذا الخادم للمزامنة بين الجوالات.</p>
   <div class="row"><input class="grow" id="workerUrl" dir="ltr" placeholder="https://party-game-tools-api.barboodmarwan.workers.dev"><button class="btn" id="workerSave">حفظ واختبار</button></div>
   <p class="status" id="workerStatus">لم يتم إعداد خادم.</p><p class="status" id="serverTime"></p>
 </section>
 
-<footer>صُنع لجلسات الألعاب الجماعية • يعمل على جهاز واحد وبدون حسابات</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<footer>صُنع لجلسات الألعاب الجماعية • جهاز واحد أو غرف جماعية، وبدون حسابات</footer>
 </div>
 <script>
 "use strict";
@@ -535,7 +839,7 @@ async function toggleFullscreen(){try{if(document.fullscreenElement)await docume
 $("#fullscreenBtn").onclick=toggleFullscreen;$("#settingsFullscreen").onclick=toggleFullscreen;
 $("#workerSave").onclick=async()=>{
   const base=$("#workerUrl").value.trim().replace(/\/+$/,"");settings.workerUrl=base;saveSettings();
-  if(!base){$("#workerStatus").textContent="لم يتم إعداد خادم. كل الأدوات تعمل محليًا.";$("#serverTime").textContent="";return}
+  if(!base){$("#workerStatus").textContent="الخادم الافتراضي للغرف مضبوط. اضغط حفظ واختبار للتحقق منه.";$("#serverTime").textContent="";return}
   $("#workerStatus").textContent="جارٍ اختبار الخادم…";
   try{
     const health=await fetch(base+"/health",{headers:{accept:"application/json"}});
@@ -550,6 +854,540 @@ $("#workerSave").onclick=async()=>{
   }catch(e){$("#workerStatus").textContent="تعذر الوصول إلى الخادم. تحقق من الرابط ومن إعدادات CORS، وستستمر الأدوات بالعمل محليًا.";$("#serverTime").textContent=""}
 };
 syncSettings();renderHome();renderBuzzer();drawWheel(0);applyWake();
+
+/* ===== Group rooms (multi-phone) ===== */
+const DEFAULT_API = "https://party-game-tools-api.barboodmarwan.workers.dev";
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let toastTimer = 0;
+function toast(msg) {
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 3400);
+}
+function apiBase() {
+  return (settings.workerUrl || DEFAULT_API).trim().replace(/\/+$/, "") || DEFAULT_API;
+}
+let roomSession = store.get("roomSession", null);
+let roomState = null;
+let roomWs = null, roomWsIntentional = false, roomReconnectTimer = 0, roomReconnectDelay = 1000;
+let roomPollTimer = 0, roomPingTimer = 0, roomServerOffset = 0;
+let lastFirstBuzzKey = "", lastTimerAlertKey = "", roomSecretValue = null;
+
+function saveRoomSession() {
+  if (roomSession) store.set("roomSession", roomSession);
+  else { try { localStorage.removeItem("pgt:roomSession"); } catch (e) {} }
+  updateResumeCard();
+}
+function authHeaders() {
+  if (!roomSession) return {};
+  if (roomSession.role === "host") return { "X-Host-Token": roomSession.hostToken };
+  return { "X-Player-Id": roomSession.playerId, "X-Player-Token": roomSession.playerToken };
+}
+async function roomApi(path, options = {}) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 12000);
+  try {
+    const res = await fetch(apiBase() + path, {
+      ...options,
+      signal: controller.signal,
+      headers: { "Content-Type": "application/json", Accept: "application/json", ...authHeaders(), ...(options.headers || {}) },
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const err = new Error(data.message || "حدث خطأ في الخادم. حاول مرة أخرى.");
+      err.status = res.status; err.code = data.error || "";
+      throw err;
+    }
+    return data;
+  } catch (e) {
+    if (e.name === "AbortError") throw new Error("انتهت مهلة الاتصال بالخادم. تحقق من الإنترنت وحاول مرة أخرى.");
+    if (e instanceof TypeError) throw new Error("تعذر الوصول إلى خادم الغرف. تحقق من الإنترنت أو رابط الخادم في الإعدادات.");
+    throw e;
+  } finally { clearTimeout(timeout); }
+}
+function roomErrorText(e) {
+  if (e.status === 404) return "الغرفة غير موجودة. تأكد من الرمز، فقد تكون انتهت.";
+  if (e.status === 401) return "انتهت جلستك في هذه الغرفة. ادخل من جديد بالرمز.";
+  if (e.status === 410) return "هذه الغرفة مغلقة.";
+  return e.message || "حدث خطأ غير متوقع.";
+}
+function setMode(mode) {
+  const rooms = mode === "rooms";
+  document.body.classList.toggle("rooms-mode", rooms);
+  $("#modeSingle").classList.toggle("on", !rooms);
+  $("#modeRooms").classList.toggle("on", rooms);
+  store.set("mode", mode);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+$("#modeSingle").onclick = () => { setMode("single"); goHome(); };
+$("#modeRooms").onclick = () => setMode("rooms");
+document.addEventListener("click", (e) => {
+  if (e.target.closest("[data-open]") || e.target.closest("[data-home]")) {
+    if (document.body.classList.contains("rooms-mode")) setMode("single");
+  }
+}, true);
+
+function inviteLink(code) {
+  const base = location.origin && location.origin !== "null"
+    ? location.origin + location.pathname
+    : location.href.split(/[?#]/)[0];
+  return base + "?room=" + encodeURIComponent(code);
+}
+function updateResumeCard() {
+  const card = $("#roomResumeCard");
+  if (!roomSession) { card.classList.add("hidden"); return; }
+  card.classList.remove("hidden");
+  $("#roomResumeText").textContent = roomSession.role === "host"
+    ? `أنت مقدم الغرفة ${roomSession.code}.`
+    : `أنت داخل الغرفة ${roomSession.code} باسم ${roomSession.name || "لاعب"}.`;
+}
+function showLanding(message) {
+  $("#roomLanding").classList.remove("hidden");
+  $("#roomSession").classList.add("hidden");
+  if (message) $("#roomLandingStatus").textContent = message;
+  updateResumeCard();
+}
+function showSession() {
+  $("#roomLanding").classList.add("hidden");
+  $("#roomSession").classList.remove("hidden");
+}
+function setConn(online, text) {
+  $("#roomConnDot").classList.toggle("on", !!online);
+  $("#roomConnText").textContent = text;
+}
+
+async function createRoom() {
+  const btn = $("#createRoomBtn"); btn.disabled = true;
+  $("#roomLandingStatus").textContent = "جارٍ إنشاء الغرفة…";
+  try {
+    const hostName = $("#hostNameInput").value.trim() || "المقدم";
+    store.set("hostName", hostName);
+    const saved = roomSession; roomSession = null;
+    let data;
+    try { data = await roomApi("/rooms", { method: "POST", body: JSON.stringify({ hostName }) }); }
+    catch (e) { roomSession = saved; throw e; }
+    roomSession = { role: "host", code: data.code, hostToken: data.hostToken, name: hostName };
+    saveRoomSession(); showSession(); applyRoomState(data.state); connectRoom();
+    toast("تم إنشاء الغرفة " + data.code + " 🎉");
+  } catch (e) {
+    $("#roomLandingStatus").textContent = roomErrorText(e);
+  } finally { btn.disabled = false; }
+}
+async function joinRoom() {
+  const code = $("#joinCodeInput").value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const name = $("#joinNameInput").value.trim();
+  const team = $("#joinTeamInput").value.trim();
+  const color = $("#joinColorInput").value;
+  if (code.length !== 6) { $("#roomLandingStatus").textContent = "رمز الغرفة مكوّن من 6 خانات. تأكد منه."; return; }
+  if (!name) { $("#roomLandingStatus").textContent = "اكتب اسم اللاعب أو الفريق أولًا."; return; }
+  const btn = $("#joinRoomBtn"); btn.disabled = true;
+  $("#roomLandingStatus").textContent = "جارٍ دخول الغرفة…";
+  try {
+    store.set("roomProfile", { name, team, color });
+    const saved = roomSession; roomSession = null;
+    let data;
+    try {
+      data = await roomApi(`/rooms/${code}/join`, {
+        method: "POST", body: JSON.stringify({ name, team, color }),
+      });
+    } catch (e) { roomSession = saved; throw e; }
+    const me = data.state.players.find((p) => p.id === data.playerId);
+    roomSession = { role: "player", code, playerId: data.playerId, playerToken: data.playerToken, name: me ? me.name : name };
+    saveRoomSession(); showSession(); applyRoomState(data.state); connectRoom();
+    toast("دخلت الغرفة " + code + " 🎉");
+  } catch (e) {
+    $("#roomLandingStatus").textContent = roomErrorText(e);
+  } finally { btn.disabled = false; }
+}
+$("#createRoomBtn").onclick = createRoom;
+$("#joinRoomBtn").onclick = joinRoom;
+$("#joinCodeInput").addEventListener("input", (e) => { e.target.value = e.target.value.toUpperCase(); });
+
+function disconnectRoom() {
+  roomWsIntentional = true;
+  clearTimeout(roomReconnectTimer); clearInterval(roomPollTimer); clearInterval(roomPingTimer);
+  roomPollTimer = 0;
+  if (roomWs) { try { roomWs.close(); } catch (e) {} roomWs = null; }
+}
+function endSession(message) {
+  disconnectRoom();
+  roomSession = null; roomState = null; roomSecretValue = null;
+  saveRoomSession(); showLanding(message || "");
+}
+$("#roomForgetBtn").onclick = () => endSession("تم نسيان الجلسة المحفوظة.");
+$("#leaveRoomBtn").onclick = () => endSession("غادرت الغرفة.");
+$("#roomResumeBtn").onclick = async () => {
+  if (!roomSession) return;
+  showSession(); setConn(false, "جارٍ استعادة الجلسة…");
+  try {
+    const data = await roomApi(`/rooms/${roomSession.code}/state`);
+    applyRoomState(data.state); connectRoom();
+  } catch (e) {
+    if ([401, 404, 410].includes(e.status)) endSession(roomErrorText(e));
+    else { showLanding(roomErrorText(e)); }
+  }
+};
+$("#closeRoomBtn").onclick = async () => {
+  if (!confirm("إغلاق الغرفة لجميع اللاعبين؟")) return;
+  try {
+    await roomAction("room.close");
+    endSession("أغلقت الغرفة. شكرًا للعبكم! 🎉");
+  } catch (e) { toast(roomErrorText(e)); }
+};
+$("#copyInviteBtn").onclick = async () => {
+  const link = $("#roomInviteLink").value;
+  try { await navigator.clipboard.writeText(link); toast("تم نسخ رابط الدعوة ✅"); }
+  catch (e) {
+    const input = $("#roomInviteLink"); input.select();
+    try { document.execCommand("copy"); toast("تم نسخ رابط الدعوة ✅"); }
+    catch (err) { toast("انسخ الرابط يدويًا من الحقل."); }
+  }
+};
+
+function startPolling() {
+  if (roomPollTimer || !roomSession) return;
+  const poll = async () => {
+    if (!roomSession) return;
+    try {
+      const data = await roomApi(`/rooms/${roomSession.code}/state`);
+      setConn(true, "متصل (تحديث دوري)");
+      applyRoomState(data.state);
+    } catch (e) {
+      if ([401, 404, 410].includes(e.status)) { endSession(roomErrorText(e)); return; }
+      setConn(false, "انقطع الاتصال… نحاول من جديد");
+    }
+  };
+  roomPollTimer = setInterval(poll, 800);
+  poll();
+}
+function stopPolling() { clearInterval(roomPollTimer); roomPollTimer = 0; }
+function connectRoom() {
+  if (!roomSession) return;
+  disconnectRoom();
+  roomWsIntentional = false;
+  setConn(false, "جارٍ الاتصال المباشر…");
+  let wsUrl;
+  try {
+    const base = new URL(apiBase());
+    base.protocol = base.protocol === "https:" ? "wss:" : "ws:";
+    base.pathname = base.pathname.replace(/\/+$/, "") + `/rooms/${roomSession.code}/ws`;
+    base.search = roomSession.role === "host"
+      ? `?hostToken=${encodeURIComponent(roomSession.hostToken)}`
+      : `?playerId=${encodeURIComponent(roomSession.playerId)}&playerToken=${encodeURIComponent(roomSession.playerToken)}`;
+    wsUrl = base.toString();
+  } catch (e) { startPolling(); return; }
+  let ws;
+  try { ws = new WebSocket(wsUrl); } catch (e) { startPolling(); return; }
+  roomWs = ws;
+  ws.onopen = () => {
+    roomReconnectDelay = 1000; stopPolling(); setConn(true, "متصل مباشرة");
+    clearInterval(roomPingTimer);
+    roomPingTimer = setInterval(() => {
+      if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ type: "ping" }));
+    }, 25000);
+  };
+  ws.onmessage = (event) => {
+    let msg; try { msg = JSON.parse(event.data); } catch (e) { return; }
+    if (msg.type === "state" && msg.state) applyRoomState(msg.state);
+    else if (msg.type === "kicked") { toast(msg.message || "أخرجك المقدم من الغرفة."); endSession(msg.message || "أخرجك المقدم من الغرفة."); }
+  };
+  ws.onerror = () => { try { ws.close(); } catch (e) {} };
+  ws.onclose = () => {
+    clearInterval(roomPingTimer);
+    if (roomWs === ws) roomWs = null;
+    if (roomWsIntentional || !roomSession) return;
+    setConn(false, "انقطع الاتصال المباشر… تحديث دوري");
+    startPolling();
+    clearTimeout(roomReconnectTimer);
+    roomReconnectTimer = setTimeout(() => { if (roomSession) connectRoom(); }, roomReconnectDelay);
+    roomReconnectDelay = Math.min(10000, roomReconnectDelay * 2);
+  };
+}
+
+async function roomAction(type, payload = {}) {
+  if (!roomSession) throw new Error("لست داخل غرفة الآن.");
+  const data = await roomApi(`/rooms/${roomSession.code}/action`, {
+    method: "POST", body: JSON.stringify({ type, ...payload }),
+  });
+  if (data.state) applyRoomState(data.state);
+  return data;
+}
+async function doAction(type, payload, successMsg) {
+  try {
+    await roomAction(type, payload);
+    if (successMsg) toast(successMsg);
+  } catch (e) {
+    toast(roomErrorText(e));
+    if ([401, 404, 410].includes(e.status) && type !== "room.close") endSession(roomErrorText(e));
+  }
+}
+
+$("#roomTabs").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-room-tab]"); if (!btn) return;
+  $$("#roomTabs button").forEach((b) => b.classList.toggle("on", b === btn));
+  $$(".room-tool").forEach((p) => p.classList.toggle("active", p.id === "roomTool-" + btn.dataset.roomTab));
+});
+
+const rpsLabel = { rock: "✊ حجر", paper: "✋ ورقة", scissors: "✌️ مقص" };
+function statusText(status, map) { return map[status] || status; }
+
+function applyRoomState(state) {
+  if (!state || !roomSession) return;
+  roomState = state;
+  if (state.serverNow) roomServerOffset = state.serverNow - Date.now();
+  const isHost = roomSession.role === "host";
+  const me = state.players.find((p) => p.id === roomSession.playerId) || null;
+
+  if (state.closed && !isHost) {
+    toast("أغلق المقدم الغرفة.");
+    endSession("أغلق المقدم الغرفة. شكرًا للعبكم! 🎉");
+    return;
+  }
+
+  showSession();
+  $("#roomRoleBadge").textContent = isHost ? "🎤 أنت المقدم" : "📱 " + (me ? me.name : roomSession.name || "لاعب");
+  $("#roomCodeDisplay").textContent = state.code;
+  $("#roomInviteLink").value = inviteLink(state.code);
+  $("#closeRoomBtn").classList.toggle("hidden", !isHost);
+  $$(".host-only").forEach((el) => { el.style.display = isHost ? "" : "none"; });
+  $$(".player-only").forEach((el) => { el.style.display = isHost ? "none" : ""; });
+  $("#roomStatus").textContent = state.closed ? "الغرفة مغلقة." : "";
+
+  // Players
+  $("#roomPlayerCount").textContent = state.players.length;
+  $("#roomPlayerList").innerHTML = state.players.length ? state.players.map((p) => `
+    <div class="player-row">
+      <span class="dot" style="background:${esc(p.color)}"></span>
+      <span class="grow">${esc(p.name)}${p.team ? ` <span class="badge">${esc(p.team)}</span>` : ""}${p.id === roomSession.playerId ? ' <span class="badge lime">أنت</span>' : ""}</span>
+      <span class="badge yellow">${p.score} نقطة</span>
+      <span class="online-dot ${p.online ? "on" : ""}" title="${p.online ? "متصل" : "غير متصل"}"></span>
+      ${isHost ? `<button class="btn red" data-kick="${esc(p.id)}" style="padding:8px 13px;min-height:42px">إخراج</button>` : ""}
+    </div>`).join("")
+    : '<p class="muted">بانتظار دخول اللاعبين… شارك رمز الغرفة أو رابط الدعوة.</p>';
+  $$("[data-kick]").forEach((b) => b.onclick = () => {
+    const p = state.players.find((x) => x.id === b.dataset.kick);
+    if (confirm(`إخراج ${p ? p.name : "اللاعب"} من الغرفة؟`)) doAction("player.kick", { playerId: b.dataset.kick }, "تم إخراج اللاعب.");
+  });
+
+  // Buzzer
+  const presses = state.buzzer.presses || [];
+  const first = presses[0] || null;
+  $("#hostFirstBuzz").innerHTML = first
+    ? `<div class="muted" style="font-weight:1000">🔔 أول من ضغط</div><div class="who">${esc(first.name)}</div>${first.team ? `<span class="badge">${esc(first.team)}</span>` : ""}`
+    : `<div class="muted" style="font-weight:1000">أول من ضغط</div><div class="who">${state.buzzer.status === "open" ? "الجرس مفتوح…" : "بانتظار فتح الجرس…"}</div>`;
+  $("#hostPressOrder").innerHTML = presses.length ? presses.map((p) => `
+    <div class="press-row ${p.rank === 1 ? "first" : ""}">
+      <span class="badge ${p.rank === 1 ? "pink" : "yellow"}">#${p.rank}</span>
+      <span class="dot" style="background:${esc(p.color)}"></span>
+      <span class="grow">${esc(p.name)}${p.team ? " • " + esc(p.team) : ""}</span>
+      <span dir="ltr">${p.rank === 1 ? "الأول 🏆" : "+" + p.deltaMs + "ms"}</span>
+    </div>`).join("")
+    : '<p class="muted">لا توجد ضغطات بعد.</p>';
+  const firstKey = first ? state.buzzer.round + ":" + first.playerId : "";
+  if (isHost && first && firstKey !== lastFirstBuzzKey) { playSound("buzz"); flash(); vibrate([160, 70, 160]); }
+  if (first) lastFirstBuzzKey = firstKey;
+
+  const myPress = presses.find((p) => p.playerId === roomSession.playerId) || null;
+  const buzzBtn = $("#playerBuzzBtn");
+  if (me) buzzBtn.style.background = state.buzzer.status === "open" && !myPress ? me.color : "";
+  buzzBtn.disabled = state.buzzer.status !== "open" || !!myPress;
+  buzzBtn.classList.toggle("open", state.buzzer.status === "open" && !myPress);
+  buzzBtn.innerHTML = myPress ? (myPress.rank === 1 ? "🏆<br>أنت الأول!" : `🔔<br>ترتيبك #${myPress.rank}`) : "🔔<br>اضغط!";
+  $("#playerBuzzHint").textContent = state.buzzer.status === "open"
+    ? (myPress ? "وصلت ضغطتك إلى المقدم." : "الجرس مفتوح! اضغط إذا عرفت الإجابة.")
+    : "انتظر المقدم يفتح الجرس…";
+  $("#playerBuzzResult").textContent = myPress
+    ? (myPress.rank === 1 ? "🎉 أنت أول من ضغط!" : `ترتيبك ${myPress.rank}، بعد الأول بـ ${myPress.deltaMs}ms`)
+    : (first ? `الأول: ${first.name}` : (state.buzzer.status === "open" ? "الجرس مفتوح!" : "الجرس مغلق"));
+
+  // Vote
+  const vote = state.vote;
+  const voteStatus = statusText(vote.status, { idle: "لا يوجد تصويت بعد", closed: "التصويت مغلق", open: "التصويت مفتوح الآن", revealed: "النتائج ظاهرة" });
+  if (!vote.options.length) {
+    $("#voteBody").innerHTML = `<p class="muted">${voteStatus}. ${isHost ? "اكتب سؤالًا وخيارات ثم افتح التصويت." : "بانتظار المقدم."}</p>`;
+  } else {
+    const total = Math.max(1, vote.totalVotes);
+    $("#voteBody").innerHTML = `
+      <h4 style="font-size:22px;margin:4px 0">${esc(vote.question || "صوّت الآن")}</h4>
+      <p><span class="badge ${vote.status === "open" ? "lime" : "yellow"}">${voteStatus}</span>
+      <span class="badge">${vote.totalVotes} صوت</span></p>
+      ${vote.options.map((option, i) => {
+        const count = vote.counts ? vote.counts[i] : null;
+        return `${isHost
+          ? `<div class="vote-option">${esc(option)}${count !== null ? ` — ${count} صوت` : ""}</div>`
+          : `<button class="vote-option ${vote.ownVote === i ? "mine" : ""}" data-vote-option="${i}" ${vote.status !== "open" ? "disabled" : ""}>${vote.ownVote === i ? "✅ " : ""}${esc(option)}</button>`}
+        ${count !== null ? `<div class="result-bar"><i style="width:${Math.round(count / total * 100)}%"></i></div>` : ""}`;
+      }).join("")}
+      ${isHost && vote.ballots && vote.ballots.length ? `<p class="muted">صوّت: ${vote.ballots.map((b) => esc(b.name)).join("، ")}</p>` : ""}
+      ${!isHost && vote.status === "open" ? '<p class="muted">يمكنك تغيير صوتك قبل إغلاق التصويت.</p>' : ""}`;
+    $$("[data-vote-option]").forEach((b) => b.onclick = () => {
+      playSound("pop"); vibrate(50);
+      doAction("vote.cast", { option: Number(b.dataset.voteOption) }, "تم تسجيل صوتك ✅");
+    });
+  }
+
+  // Answers
+  const answer = state.answer;
+  const answerStatus = statusText(answer.status, { idle: "لا يوجد سؤال بعد", closed: "استقبال الإجابات مغلق", open: "الإجابات مفتوحة الآن", revealed: "الإجابات ظاهرة للجميع" });
+  $("#answerBody").innerHTML = `
+    ${answer.prompt ? `<h4 style="font-size:22px;margin:4px 0">${esc(answer.prompt)}</h4>` : ""}
+    <p><span class="badge ${answer.status === "open" ? "lime" : "yellow"}">${answerStatus}</span>
+    <span class="badge">${answer.totalAnswers} إجابة</span></p>
+    ${answer.submissions ? (answer.submissions.length
+      ? answer.submissions.map((s, i) => `<div class="press-row"><span class="badge yellow">#${i + 1}</span><span class="dot" style="background:${esc(s.color)}"></span><span class="grow"><strong>${esc(s.name)}:</strong> ${esc(s.text)}</span></div>`).join("")
+      : '<p class="muted">لا توجد إجابات بعد.</p>')
+      : '<p class="muted">الإجابات سرية حتى يكشفها المقدم.</p>'}
+    ${!isHost && answer.ownAnswer ? `<p>إجابتك المرسلة: <strong>${esc(answer.ownAnswer)}</strong></p>` : ""}`;
+  $("#answerSubmitBtn").disabled = answer.status !== "open";
+  if (!isHost && answer.ownAnswer && !$("#answerTextInput").value) $("#answerTextInput").value = answer.ownAnswer;
+
+  // Secret
+  roomSecretValue = state.secret.ownSecret;
+  $("#secretHostStatus").textContent = state.secret.active
+    ? `تم توزيع ${state.secret.assignedCount} سرًا على اللاعبين.`
+    : "لا توجد أسرار موزعة الآن.";
+  if (!roomSecretValue) $("#secretBox").innerHTML = "🤫<br>لا يوجد سر بعد";
+
+  // RPS
+  const rps = state.rps;
+  const rpsStatus = statusText(rps.status, { idle: "بانتظار المقدم", open: "الاختيار مفتوح الآن", closed: "الاختيار مغلق", revealed: "الاختيارات مكشوفة" });
+  $$("[data-room-rps]").forEach((b) => {
+    b.disabled = rps.status !== "open";
+    b.style.outline = rps.ownChoice === b.dataset.roomRps ? "5px solid var(--ink)" : "";
+  });
+  $("#rpsBody").innerHTML = `
+    <p><span class="badge ${rps.status === "open" ? "lime" : "yellow"}">${rpsStatus}</span>
+    <span class="badge">${rps.totalChoices} اختيار</span>
+    ${rps.ownChoice ? `<span class="badge pink">اختيارك: ${rpsLabel[rps.ownChoice]}</span>` : ""}</p>
+    ${rps.counts ? `<div class="row">${Object.keys(rpsLabel).map((k) => `<span class="chip">${rpsLabel[k]}: ${rps.counts[k]}</span>`).join("")}</div>` : '<p class="muted">الاختيارات سرية حتى الكشف.</p>'}
+    ${rps.choices && rps.choices.length ? rps.choices.map((c) => `<div class="press-row"><span class="dot" style="background:${esc(c.color)}"></span><span class="grow">${esc(c.name)}</span><strong>${rpsLabel[c.choice]}</strong></div>`).join("") : ""}`;
+
+  // Scores
+  const sorted = [...state.players].sort((a, b) => b.score - a.score);
+  const teamTotals = {};
+  for (const p of state.players) if (p.team) teamTotals[p.team] = (teamTotals[p.team] || 0) + p.score;
+  const teamHtml = Object.keys(teamTotals).length
+    ? `<div class="row" style="margin-bottom:12px">${Object.entries(teamTotals).sort((a, b) => b[1] - a[1]).map(([team, score]) => `<span class="chip">🏳️ ${esc(team)}: ${score}</span>`).join("")}</div>`
+    : "";
+  $("#roomScoreList").innerHTML = sorted.length ? teamHtml + sorted.map((p, i) => `
+    <div class="player-row">
+      <span class="badge ${i === 0 ? "pink" : "yellow"}">#${i + 1}</span>
+      <span class="dot" style="background:${esc(p.color)}"></span>
+      <span class="grow">${esc(p.name)}${p.team ? " • " + esc(p.team) : ""}</span>
+      <strong style="font-size:24px">${p.score}</strong>
+      ${isHost ? [-5, -1, 1, 5].map((d) => `<button class="preset" data-room-score="${esc(p.id)}:${d}">${d > 0 ? "+" + d : d}</button>`).join("") : ""}
+    </div>`).join("")
+    : '<p class="muted">لا يوجد لاعبون بعد.</p>';
+  $$("[data-room-score]").forEach((b) => b.onclick = () => {
+    const [playerId, delta] = b.dataset.roomScore.split(":");
+    doAction("score.adjust", { playerId, delta: Number(delta) });
+  });
+
+  updateRoomTimerDisplay();
+}
+
+function updateRoomTimerDisplay() {
+  if (!roomState) return;
+  const timer = roomState.timer;
+  let remaining = timer.remainingMs;
+  if (timer.status === "running" && timer.endsAt) {
+    remaining = Math.max(0, timer.endsAt - (Date.now() + roomServerOffset));
+  }
+  $("#roomTimerDisplay").textContent = fmt(remaining / 1000);
+  $("#roomTimerStatus").textContent = statusText(timer.status, {
+    idle: "المؤقت جاهز", running: "الوقت يعمل على كل الجوالات ⏳", paused: "المؤقت متوقف مؤقتًا",
+  }) + (remaining <= 0 && timer.status === "running" ? " — انتهى الوقت!" : "");
+  const key = timer.endsAt ? String(timer.endsAt) : "";
+  if (timer.status === "running" && remaining <= 0 && key && key !== lastTimerAlertKey) {
+    lastTimerAlertKey = key; playSound("timeup"); vibrate([250, 100, 250]); flash();
+  }
+}
+setInterval(updateRoomTimerDisplay, 120);
+
+/* Host controls */
+$("#hostBuzzOpen").onclick = () => doAction("buzzer.open", {}, "الجرس مفتوح 🔔");
+$("#hostBuzzReset").onclick = () => doAction("buzzer.reset", {}, "تم تصفير الجرس وفتحه من جديد.");
+$("#hostBuzzClose").onclick = () => doAction("buzzer.close", {}, "تم إغلاق الجرس.");
+$("#voteSetBtn").onclick = () => doAction("vote.set", {
+  question: $("#voteQuestionInput").value.trim(),
+  options: $("#voteOptionsInput").value.split("\n").map((x) => x.trim()).filter(Boolean),
+}, "تم حفظ سؤال التصويت.");
+$("#voteOpenBtn").onclick = () => doAction("vote.open", {}, "التصويت مفتوح 🗳️");
+$("#voteCloseBtn").onclick = () => doAction("vote.close", {}, "تم إغلاق التصويت.");
+$("#voteRevealBtn").onclick = () => doAction("vote.reveal", {}, "النتائج ظاهرة للجميع.");
+$("#voteResetBtn").onclick = () => doAction("vote.reset", {}, "تم تصفير التصويت.");
+$("#answerSetBtn").onclick = () => doAction("answer.set", { prompt: $("#answerPromptInput").value.trim() }, "تم حفظ السؤال.");
+$("#answerOpenBtn").onclick = () => doAction("answer.open", {}, "الإجابات مفتوحة 💬");
+$("#answerCloseBtn").onclick = () => doAction("answer.close", {}, "تم إغلاق الإجابات.");
+$("#answerRevealBtn").onclick = () => doAction("answer.reveal", {}, "الإجابات ظاهرة للجميع.");
+$("#answerResetBtn").onclick = () => doAction("answer.reset", {}, "تم تصفير الإجابات.");
+$("#timerSetBtn").onclick = () => doAction("timer.set", { seconds: Number($("#roomTimerSeconds").value) || 60 }, "تم تعيين المؤقت.");
+$("#timerStartBtn").onclick = () => doAction("timer.start", {}, "بدأ المؤقت ⏳");
+$("#timerPauseBtn").onclick = () => doAction("timer.pause", {}, "توقف المؤقت مؤقتًا.");
+$("#timerResetBtn").onclick = () => doAction("timer.reset", {}, "تم تصفير المؤقت.");
+$$("[data-room-timer]").forEach((b) => b.onclick = async () => {
+  $("#roomTimerSeconds").value = b.dataset.roomTimer;
+  try { await roomAction("timer.set", { seconds: Number(b.dataset.roomTimer) }); await roomAction("timer.start"); }
+  catch (e) { toast(roomErrorText(e)); }
+});
+$("#secretAssignBtn").onclick = () => doAction("secret.assign", {
+  items: $("#secretItemsInput").value.split("\n").map((x) => x.trim()).filter(Boolean),
+}, "تم توزيع الأسرار سرًا 🤫");
+$("#secretClearBtn").onclick = () => doAction("secret.clear", {}, "تم مسح الأسرار.");
+$("#rpsOpenBtn").onclick = () => doAction("rps.open", {}, "اختيار حجر ورقة مقص مفتوح ✊");
+$("#rpsCloseBtn").onclick = () => doAction("rps.close", {}, "تم إغلاق الاختيار.");
+$("#rpsRevealBtn").onclick = () => doAction("rps.reveal", {}, "تم كشف الاختيارات.");
+$("#rpsResetBtn").onclick = () => doAction("rps.reset", {}, "تم تصفير اللعبة.");
+$("#roomScoreResetBtn").onclick = () => {
+  if (confirm("تصفير نقاط جميع اللاعبين؟")) doAction("score.reset", {}, "تم تصفير النقاط.");
+};
+
+/* Player controls */
+$("#playerBuzzBtn").onclick = async () => {
+  playSound("buzz"); vibrate([180, 60, 180]); flash();
+  $("#playerBuzzBtn").disabled = true;
+  await doAction("buzz");
+};
+$("#answerSubmitBtn").onclick = () => doAction("answer.submit", { text: $("#answerTextInput").value.trim() }, "تم إرسال إجابتك ✅");
+$$("[data-room-rps]").forEach((b) => b.onclick = () => {
+  playSound("pop"); vibrate(60);
+  doAction("rps.choose", { choice: b.dataset.roomRps }, "تم تسجيل اختيارك سرًا 🤫");
+});
+const secretBox = $("#secretBox");
+function showSecret() {
+  secretBox.innerHTML = roomSecretValue ? "🤫<br>" + esc(roomSecretValue) : "🤫<br>لا يوجد سر بعد";
+}
+function hideSecret() {
+  secretBox.innerHTML = roomSecretValue ? "🤫<br>اضغط مطولًا لرؤية سرّك" : "🤫<br>لا يوجد سر بعد";
+}
+secretBox.addEventListener("pointerdown", (e) => { e.preventDefault(); showSecret(); vibrate(40); });
+["pointerup", "pointerleave", "pointercancel"].forEach((ev) => secretBox.addEventListener(ev, hideSecret));
+secretBox.addEventListener("contextmenu", (e) => e.preventDefault());
+
+$("#workerSave").addEventListener("click", () => {
+  setTimeout(() => { if (roomSession) connectRoom(); }, 50);
+});
+
+/* Room init */
+(function initRooms() {
+  const profile = store.get("roomProfile", {});
+  if (profile.name) $("#joinNameInput").value = profile.name;
+  if (profile.team) $("#joinTeamInput").value = profile.team;
+  if (profile.color) $("#joinColorInput").value = profile.color;
+  const hostName = store.get("hostName", "");
+  if (hostName) $("#hostNameInput").value = hostName;
+  updateResumeCard();
+  const params = new URLSearchParams(location.search);
+  const roomParam = (params.get("room") || "").trim().toUpperCase();
+  if (roomParam) {
+    $("#joinCodeInput").value = roomParam;
+    setMode("rooms");
+    if (roomSession && roomSession.code === roomParam) $("#roomResumeBtn").click();
+    else $("#roomLandingStatus").textContent = `أنت مدعو إلى الغرفة ${roomParam}. اكتب اسمك وادخل.`;
+  } else if (store.get("mode", "single") === "rooms") {
+    setMode("rooms");
+  }
+})();
+
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

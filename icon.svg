@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="أدوات جلسة الألعاب">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ffb703"/>
-      <stop offset=".55" stop-color="#fb8500"/>
-      <stop offset="1" stop-color="#ef476f"/>
-    </linearGradient>
-  </defs>
-  <rect width="512" height="512" rx="112" fill="#15122b"/>
-  <rect x="54" y="54" width="404" height="404" rx="92" fill="url(#g)"/>
-  <circle cx="256" cy="226" r="112" fill="#fff8ec"/>
-  <circle cx="205" cy="190" r="28" fill="#15122b"/>
-  <circle cx="307" cy="190" r="28" fill="#15122b"/>
-  <circle cx="256" cy="262" r="28" fill="#15122b"/>
-  <path d="M116 392h280" stroke="#15122b" stroke-width="34" stroke-linecap="round"/>
-  <circle cx="256" cy="392" r="34" fill="#06d6a0" stroke="#15122b" stroke-width="14"/>
+  <rect width="512" height="512" rx="96" fill="#fff6df"/>
+  <g fill="#141414" opacity=".16">
+    <circle cx="52" cy="52" r="9"/><circle cx="116" cy="52" r="9"/><circle cx="180" cy="52" r="9"/><circle cx="396" cy="52" r="9"/><circle cx="460" cy="52" r="9"/>
+    <circle cx="52" cy="116" r="9"/><circle cx="460" cy="116" r="9"/><circle cx="52" cy="396" r="9"/><circle cx="460" cy="396" r="9"/>
+    <circle cx="52" cy="460" r="9"/><circle cx="116" cy="460" r="9"/><circle cx="396" cy="460" r="9"/><circle cx="460" cy="460" r="9"/>
+  </g>
+  <path d="M256 34l34 58 66-18-12 68 66 20-48 50 48 50-66 20 12 68-66-18-34 58-34-58-66 18 12-68-66-20 48-50-48-50 66-20-12-68 66 18z" fill="#ffd60a" stroke="#141414" stroke-width="14" stroke-linejoin="round"/>
+  <circle cx="256" cy="256" r="118" fill="#ff5d8f" stroke="#141414" stroke-width="16"/>
+  <circle cx="256" cy="256" r="82" fill="#ff3b57" stroke="#141414" stroke-width="10"/>
+  <ellipse cx="218" cy="214" rx="34" ry="20" fill="#ffffff" opacity=".75" transform="rotate(-28 218 214)"/>
+  <rect x="178" y="382" width="156" height="48" rx="24" fill="#35c4e8" stroke="#141414" stroke-width="12"/>
+  <circle cx="108" cy="404" r="42" fill="#9be15d" stroke="#141414" stroke-width="12"/>
+  <circle cx="94" cy="390" r="8" fill="#141414"/><circle cx="122" cy="418" r="8" fill="#141414"/>
+  <circle cx="404" cy="404" r="42" fill="#9b7bff" stroke="#141414" stroke-width="12"/>
+  <circle cx="404" cy="404" r="9" fill="#fff"/>
 </svg>
