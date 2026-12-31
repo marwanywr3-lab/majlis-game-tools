@@ -870,6 +870,7 @@ let roomSession = store.get("roomSession", null);
 let roomState = null;
 let roomWs = null, roomWsIntentional = false, roomReconnectTimer = 0, roomReconnectDelay = 1000;
 let roomPollTimer = 0, roomPingTimer = 0, roomServerOffset = 0;
+let roomPolling = false, roomPollSince = 0, roomPollInFlight = false, roomPollLastAt = 0;
 let lastFirstBuzzKey = "", lastTimerAlertKey = "", roomSecretValue = null;
 
 function saveRoomSession() {
@@ -1004,12 +1005,15 @@ $("#joinCodeInput").addEventListener("input", (e) => { e.target.value = e.target
 
 function disconnectRoom() {
   roomWsIntentional = true;
-  clearTimeout(roomReconnectTimer); clearInterval(roomPollTimer); clearInterval(roomPingTimer);
-  roomPollTimer = 0;
+  clearTimeout(roomReconnectTimer); clearTimeout(roomPollTimer); clearInterval(roomPingTimer);
+  // Pause polling for a reconnect attempt, but keep roomPollSince so failed
+  // reconnects do not restart the fast-polling window.
+  roomPollTimer = 0; roomPolling = false;
   if (roomWs) { try { roomWs.close(); } catch (e) {} roomWs = null; }
 }
 function endSession(message) {
   disconnectRoom();
+  roomPollSince = 0;
   roomSession = null; roomState = null; roomSecretValue = null;
   saveRoomSession(); showLanding(message || "");
 }
@@ -1043,23 +1047,61 @@ $("#copyInviteBtn").onclick = async () => {
   }
 };
 
-function startPolling() {
-  if (roomPollTimer || !roomSession) return;
-  const poll = async () => {
-    if (!roomSession) return;
-    try {
-      const data = await roomApi(`/rooms/${roomSession.code}/state`);
-      setConn(true, "متصل (تحديث دوري)");
-      applyRoomState(data.state);
-    } catch (e) {
-      if ([401, 404, 410].includes(e.status)) { endSession(roomErrorText(e)); return; }
-      setConn(false, "انقطع الاتصال… نحاول من جديد");
-    }
-  };
-  roomPollTimer = setInterval(poll, 800);
-  poll();
+// Polling fallback while the WebSocket is down: fast (800ms, buzzer stays
+// responsive) for the first 2 minutes of a disconnect, then 5s. No requests
+// at all while the tab is hidden; resuming the tab polls immediately.
+function roomPollDelay() {
+  return Date.now() - roomPollSince < 120000 ? 800 : 5000;
 }
-function stopPolling() { clearInterval(roomPollTimer); roomPollTimer = 0; }
+async function roomPollOnce() {
+  if (!roomSession || document.hidden || roomPollInFlight) return;
+  roomPollInFlight = true; roomPollLastAt = Date.now();
+  try {
+    const data = await roomApi(`/rooms/${roomSession.code}/state`);
+    if (!roomSession) return;
+    setConn(true, "متصل (تحديث دوري)");
+    applyRoomState(data.state);
+  } catch (e) {
+    if ([401, 404, 410].includes(e.status)) { endSession(roomErrorText(e)); return; }
+    if (roomSession) setConn(false, "انقطع الاتصال… نحاول من جديد");
+  } finally { roomPollInFlight = false; }
+}
+function scheduleRoomPoll(delay) {
+  clearTimeout(roomPollTimer);
+  roomPollTimer = setTimeout(async () => {
+    roomPollTimer = 0;
+    if (!roomPolling || !roomSession) return;
+    if (!document.hidden) await roomPollOnce();
+    if (roomPolling && roomSession) scheduleRoomPoll(document.hidden ? 5000 : roomPollDelay());
+  }, delay);
+}
+function startPolling() {
+  if (roomPolling || !roomSession) return;
+  roomPolling = true;
+  if (!roomPollSince) roomPollSince = Date.now();
+  // Poll immediately on a fresh disconnect, but not again on every failed
+  // reconnect attempt if the last poll was less than one interval ago.
+  const wait = roomPollDelay() - (Date.now() - roomPollLastAt);
+  if (document.hidden || wait > 0) { scheduleRoomPoll(Math.max(wait, 0) || roomPollDelay()); return; }
+  (async () => {
+    await roomPollOnce();
+    if (roomPolling && roomSession) scheduleRoomPoll(roomPollDelay());
+  })();
+}
+function stopPolling() {
+  // Called on a successful WebSocket (re)connect: end polling and reset the
+  // fast window so the next disconnect starts fast again.
+  roomPolling = false; roomPollSince = 0;
+  clearTimeout(roomPollTimer); roomPollTimer = 0;
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden || !roomPolling || !roomSession) return;
+  clearTimeout(roomPollTimer); roomPollTimer = 0;
+  (async () => {
+    await roomPollOnce();
+    if (roomPolling && roomSession) scheduleRoomPoll(roomPollDelay());
+  })();
+});
 function connectRoom() {
   if (!roomSession) return;
   disconnectRoom();
