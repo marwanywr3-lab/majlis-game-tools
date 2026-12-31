@@ -123,6 +123,18 @@ export class GameRoom {
     this.ctx = ctx;
     this.env = env;
     this.room = null;
+    // Answer the client's exact {"type":"ping"} keepalive without waking
+    // the Durable Object. The client ignores pong payloads; the
+    // webSocketMessage ping handler stays as a fallback. Online presence
+    // comes from the socket attachment, so skipping the lastSeen update
+    // on ping is harmless while the socket is open.
+    try {
+      if (ctx.setWebSocketAutoResponse && typeof WebSocketRequestResponsePair !== "undefined") {
+        ctx.setWebSocketAutoResponse(
+          new WebSocketRequestResponsePair('{"type":"ping"}', '{"type":"pong"}'),
+        );
+      }
+    } catch {}
   }
 
   async load() {
