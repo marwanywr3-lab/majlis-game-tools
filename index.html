@@ -868,7 +868,29 @@ function apiBase() {
 }
 let roomSession = store.get("roomSession", null);
 let roomState = null;
-let roomWs = null, roomWsIntentional = false, roomReconnectTimer = 0, roomReconnectDelay = 1000;
+let roomWs = null, roomWsIntentional = false;
+let roomReconnectTimer = 0, roomReconnectDelay = 3000;
+// cf-reconnect-guardrail: backoff 3/6/12/24/60s, hidden tab = no
+// reconnect/polling, manual reconnect button after 10 min down.
+let roomWsDownSince = 0, roomManualStop = false;
+function showRoomReconnectBtn(show) {
+  let b = document.getElementById("cfReconnectBtn");
+  if (!b) { b = document.createElement("button"); b.id = "cfReconnectBtn"; b.type = "button";
+    b.className = "btn blue"; b.textContent = "إعادة الاتصال";
+    b.style.cssText = "display:none;margin-top:10px";
+    b.onclick = () => { roomManualStop = false; roomReconnectDelay = 3000; roomWsDownSince = Date.now();
+      roomPollSince = 0; showRoomReconnectBtn(false); connectRoom(); };
+    const t = document.getElementById("roomConnText");
+    if (t && t.parentNode && t.parentNode.parentNode) t.parentNode.parentNode.appendChild(b); }
+  b.style.display = show ? "inline-block" : "none";
+}
+function stopRoomForManual() {
+  if (roomManualStop) return; roomManualStop = true;
+  clearTimeout(roomReconnectTimer); clearTimeout(roomPollTimer);
+  roomPolling = false;
+  setConn(false, "انقطع الاتصال");
+  showRoomReconnectBtn(true);
+}
 let roomPollTimer = 0, roomPingTimer = 0, roomServerOffset = 0;
 let roomPolling = false, roomPollSince = 0, roomPollInFlight = false, roomPollLastAt = 0;
 let lastFirstBuzzKey = "", lastTimerAlertKey = "", roomSecretValue = null;
@@ -1005,6 +1027,7 @@ $("#joinCodeInput").addEventListener("input", (e) => { e.target.value = e.target
 
 function disconnectRoom() {
   roomWsIntentional = true;
+  showRoomReconnectBtn(false);
   clearTimeout(roomReconnectTimer); clearTimeout(roomPollTimer); clearInterval(roomPingTimer);
   // Pause polling for a reconnect attempt, but keep roomPollSince so failed
   // reconnects do not restart the fast-polling window.
@@ -1013,7 +1036,7 @@ function disconnectRoom() {
 }
 function endSession(message) {
   disconnectRoom();
-  roomPollSince = 0;
+  roomPollSince = 0; roomManualStop = false; roomWsDownSince = 0; roomReconnectDelay = 3000;
   roomSession = null; roomState = null; roomSecretValue = null;
   saveRoomSession(); showLanding(message || "");
 }
@@ -1054,7 +1077,8 @@ function roomPollDelay() {
   return Date.now() - roomPollSince < 120000 ? 800 : 5000;
 }
 async function roomPollOnce() {
-  if (!roomSession || document.hidden || roomPollInFlight) return;
+  if (!roomSession || document.hidden || roomPollInFlight || roomManualStop) return;
+  if (roomWsDownSince && Date.now() - roomWsDownSince >= 600000) { stopRoomForManual(); return; }
   roomPollInFlight = true; roomPollLastAt = Date.now();
   try {
     const data = await roomApi(`/rooms/${roomSession.code}/state`);
@@ -1070,13 +1094,14 @@ function scheduleRoomPoll(delay) {
   clearTimeout(roomPollTimer);
   roomPollTimer = setTimeout(async () => {
     roomPollTimer = 0;
-    if (!roomPolling || !roomSession) return;
-    if (!document.hidden) await roomPollOnce();
-    if (roomPolling && roomSession) scheduleRoomPoll(document.hidden ? 5000 : roomPollDelay());
+    if (!roomPolling || !roomSession || roomManualStop) return;
+    if (document.hidden) return; // visibilitychange resumes polling
+    await roomPollOnce();
+    if (roomPolling && roomSession && !roomManualStop) scheduleRoomPoll(roomPollDelay());
   }, delay);
 }
 function startPolling() {
-  if (roomPolling || !roomSession) return;
+  if (roomPolling || !roomSession || roomManualStop) return;
   roomPolling = true;
   if (!roomPollSince) roomPollSince = Date.now();
   // Poll immediately on a fresh disconnect, but not again on every failed
@@ -1095,15 +1120,17 @@ function stopPolling() {
   clearTimeout(roomPollTimer); roomPollTimer = 0;
 }
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden || !roomPolling || !roomSession) return;
+  if (document.hidden || !roomSession || roomManualStop) return;
+  if (!roomWs || roomWs.readyState > 1) { clearTimeout(roomReconnectTimer); connectRoom(); }
+  if (!roomPolling) return;
   clearTimeout(roomPollTimer); roomPollTimer = 0;
   (async () => {
     await roomPollOnce();
-    if (roomPolling && roomSession) scheduleRoomPoll(roomPollDelay());
+    if (roomPolling && roomSession && !roomManualStop) scheduleRoomPoll(roomPollDelay());
   })();
 });
 function connectRoom() {
-  if (!roomSession) return;
+  if (!roomSession || roomManualStop) return;
   disconnectRoom();
   roomWsIntentional = false;
   setConn(false, "جارٍ الاتصال المباشر…");
@@ -1116,12 +1143,13 @@ function connectRoom() {
       ? `?hostToken=${encodeURIComponent(roomSession.hostToken)}`
       : `?playerId=${encodeURIComponent(roomSession.playerId)}&playerToken=${encodeURIComponent(roomSession.playerToken)}`;
     wsUrl = base.toString();
-  } catch (e) { startPolling(); return; }
+  } catch (e) { startPolling(); scheduleRoomReconnect(); return; }
   let ws;
-  try { ws = new WebSocket(wsUrl); } catch (e) { startPolling(); return; }
+  try { ws = new WebSocket(wsUrl); } catch (e) { startPolling(); scheduleRoomReconnect(); return; }
   roomWs = ws;
   ws.onopen = () => {
-    roomReconnectDelay = 1000; stopPolling(); setConn(true, "متصل مباشرة");
+    roomReconnectDelay = 3000; roomWsDownSince = 0; roomManualStop = false;
+    showRoomReconnectBtn(false); stopPolling(); setConn(true, "متصل مباشرة");
     clearInterval(roomPingTimer);
     roomPingTimer = setInterval(() => {
       if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ type: "ping" }));
@@ -1136,15 +1164,26 @@ function connectRoom() {
   ws.onclose = () => {
     clearInterval(roomPingTimer);
     if (roomWs === ws) roomWs = null;
-    if (roomWsIntentional || !roomSession) return;
+    if (roomWsIntentional || !roomSession || roomManualStop) return;
     setConn(false, "انقطع الاتصال المباشر… تحديث دوري");
     startPolling();
-    clearTimeout(roomReconnectTimer);
-    roomReconnectTimer = setTimeout(() => { if (roomSession) connectRoom(); }, roomReconnectDelay);
-    roomReconnectDelay = Math.min(10000, roomReconnectDelay * 2);
+    scheduleRoomReconnect();
   };
 }
 
+function scheduleRoomReconnect() {
+  if (!roomSession || roomManualStop) return;
+  if (!roomWsDownSince) roomWsDownSince = Date.now();
+  if (Date.now() - roomWsDownSince >= 600000) { stopRoomForManual(); return; }
+  clearTimeout(roomReconnectTimer);
+  roomReconnectTimer = setTimeout(() => {
+    if (!roomSession || roomManualStop) return;
+    if (Date.now() - (roomWsDownSince || Date.now()) >= 600000) { stopRoomForManual(); return; }
+    if (document.hidden) return; // visibilitychange resumes immediately
+    connectRoom();
+  }, roomReconnectDelay);
+  roomReconnectDelay = Math.min(60000, roomReconnectDelay * 2);
+}
 async function roomAction(type, payload = {}) {
   if (!roomSession) throw new Error("لست داخل غرفة الآن.");
   const data = await roomApi(`/rooms/${roomSession.code}/action`, {
